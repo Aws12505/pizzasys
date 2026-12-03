@@ -111,6 +111,7 @@ class HiringAuthRulesSeeder extends AuthRuleSeeder
             ['POST', '/v1/stores/*/applicants/*/notes', 'scoped', ['applicants manage']],
             ['POST', '/v1/stores/*/applicants/*/owner', 'scoped', ['applicants manage']],
             ['GET', '/v1/stores/*/applicants/*/resume', 'scoped', ['applicants view']],
+            ['GET', '/v1/stores/*/applicants/*/answers/*/file', 'scoped', ['applicants view']],
             ['POST', '/v1/stores/*/applicants/*/email', 'scoped', ['applicants manage']],
             ['POST', '/v1/stores/*/applicants/*/portal-link', 'scoped', ['applicants manage']],
             ['GET', '/v1/stores/*/interview-slots', 'scoped', ['applicants view']],
