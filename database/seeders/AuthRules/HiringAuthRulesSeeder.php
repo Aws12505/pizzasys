@@ -130,8 +130,9 @@ class HiringAuthRulesSeeder extends AuthRuleSeeder
             ['GET', '/v1/applicants', 'scoped', ['applicants view'], 'allows_empty' => true],
             ['GET', '/v1/interview-slots', 'scoped', ['applicants view'], 'allows_empty' => true],
 
-            // Hiring setup: the catalog is readable by any signed-in user; edits need hiring setup.
-            ['GET', '/v1/hiring-setup', 'none'],
+            // Hiring setup: the catalog (workflows, templates, positions, user names) is read by
+            // anyone who works applicants at a store (X-Store-Id) or holds it globally; edits need hiring setup.
+            ['GET', '/v1/hiring-setup', 'scoped', ['applicants view'], 'allows_empty' => true],
             ['POST', '/v1/hiring-workflows', 'none', ['hiring setup']],
             ['PUT', '/v1/hiring-workflows/*', 'none', ['hiring setup']],
             ['DELETE', '/v1/hiring-workflows/*', 'none', ['hiring setup']],
