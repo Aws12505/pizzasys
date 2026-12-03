@@ -96,6 +96,53 @@ class HiringAuthRulesSeeder extends AuthRuleSeeder
             ['POST', '/v1/shirt-templates', 'none', ['employee obsession']],
             ['POST', '/v1/shirt-templates/*', 'none', ['employee obsession']],
             ['DELETE', '/v1/shirt-templates/*', 'none', ['employee obsession']],
+
+            // ── Hiring workflow (applicant tracking) ─────────────────────────
+            // Store-scoped, under stores/{storeId}.
+            ['GET', '/v1/stores/*/openings', 'scoped', ['applicants view']],
+            ['POST', '/v1/stores/*/openings', 'scoped', ['openings manage']],
+            ['GET', '/v1/stores/*/openings/*', 'scoped', ['applicants view']],
+            ['PUT', '/v1/stores/*/openings/*', 'scoped', ['openings manage']],
+            ['POST', '/v1/stores/*/openings/*/status', 'scoped', ['openings manage']],
+            ['GET', '/v1/stores/*/applicants', 'scoped', ['applicants view']],
+            ['GET', '/v1/stores/*/applicants/*', 'scoped', ['applicants view']],
+            ['POST', '/v1/stores/*/applicants/*/move', 'scoped', ['applicants manage']],
+            ['POST', '/v1/stores/*/applicants/*/reject', 'scoped', ['applicants manage']],
+            ['POST', '/v1/stores/*/applicants/*/notes', 'scoped', ['applicants manage']],
+            ['POST', '/v1/stores/*/applicants/*/owner', 'scoped', ['applicants manage']],
+            ['GET', '/v1/stores/*/applicants/*/resume', 'scoped', ['applicants view']],
+            ['GET', '/v1/stores/*/applicants/*/answers/*/file', 'scoped', ['applicants view']],
+            ['POST', '/v1/stores/*/applicants/*/email', 'scoped', ['applicants manage']],
+            ['POST', '/v1/stores/*/applicants/*/portal-link', 'scoped', ['applicants manage']],
+            ['GET', '/v1/stores/*/interview-slots', 'scoped', ['applicants view']],
+            ['POST', '/v1/stores/*/interview-slots', 'scoped', ['applicants manage']],
+            ['PUT', '/v1/stores/*/interview-slots/*', 'scoped', ['applicants manage']],
+            ['DELETE', '/v1/stores/*/interview-slots/*', 'scoped', ['applicants manage']],
+            ['POST', '/v1/stores/*/applicants/*/bookings', 'scoped', ['applicants manage']],
+            ['POST', '/v1/stores/*/interview-bookings/*/outcome', 'scoped', ['applicants manage']],
+            ['POST', '/v1/stores/*/applicants/*/documents', 'scoped', ['applicants manage']],
+            ['GET', '/v1/stores/*/applicants/*/documents/*/pdf', 'scoped', ['applicants view']],
+            ['GET', '/v1/stores/*/applicants/*/documents/*/files/*', 'scoped', ['applicants view']],
+            ['POST', '/v1/stores/*/applicants/*/hire', 'scoped', ['hiring admin', 'hiring specialist']],
+
+            // Global lists (store-less): scoped by the stores in the request, allows_empty.
+            ['GET', '/v1/openings', 'scoped', ['applicants view'], 'allows_empty' => true],
+            ['GET', '/v1/applicants', 'scoped', ['applicants view'], 'allows_empty' => true],
+            ['GET', '/v1/interview-slots', 'scoped', ['applicants view'], 'allows_empty' => true],
+
+            // Hiring setup: the catalog (workflows, templates, positions, user names) is read by
+            // anyone who works applicants at a store (X-Store-Id) or holds it globally; edits need hiring setup.
+            ['GET', '/v1/hiring-setup', 'scoped', ['applicants view'], 'allows_empty' => true],
+            ['POST', '/v1/hiring-workflows', 'none', ['hiring setup']],
+            ['PUT', '/v1/hiring-workflows/*', 'none', ['hiring setup']],
+            ['DELETE', '/v1/hiring-workflows/*', 'none', ['hiring setup']],
+            ['PUT', '/v1/hiring-workflows/*/stages/*/automations', 'none', ['hiring setup']],
+            ['POST', '/v1/message-templates', 'none', ['hiring setup']],
+            ['PUT', '/v1/message-templates/*', 'none', ['hiring setup']],
+            ['DELETE', '/v1/message-templates/*', 'none', ['hiring setup']],
+            ['POST', '/v1/document-templates', 'none', ['hiring setup']],
+            ['PUT', '/v1/document-templates/*', 'none', ['hiring setup']],
+            ['DELETE', '/v1/document-templates/*', 'none', ['hiring setup']],
         ];
     }
 
