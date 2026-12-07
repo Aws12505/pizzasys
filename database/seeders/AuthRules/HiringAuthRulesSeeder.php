@@ -122,6 +122,7 @@ class HiringAuthRulesSeeder extends AuthRuleSeeder
             ['POST', '/v1/stores/*/interview-bookings/*/outcome', 'scoped', ['applicants manage']],
             ['POST', '/v1/stores/*/applicants/*/documents', 'scoped', ['applicants manage']],
             ['GET', '/v1/stores/*/applicants/*/documents/*/pdf', 'scoped', ['applicants view']],
+            ['GET', '/v1/stores/*/applicants/*/documents/*/pages/*', 'scoped', ['applicants view']],
             ['GET', '/v1/stores/*/applicants/*/documents/*/files/*', 'scoped', ['applicants view']],
             ['POST', '/v1/stores/*/applicants/*/hire', 'scoped', ['hiring admin', 'hiring specialist']],
 
@@ -143,6 +144,8 @@ class HiringAuthRulesSeeder extends AuthRuleSeeder
             ['POST', '/v1/document-templates', 'none', ['hiring setup']],
             ['PUT', '/v1/document-templates/*', 'none', ['hiring setup']],
             ['DELETE', '/v1/document-templates/*', 'none', ['hiring setup']],
+            ['GET', '/v1/document-templates/*/pages/*', 'none', ['hiring setup']],
+            ['GET', '/v1/document-templates/*/pdf', 'none', ['hiring setup']],
         ];
     }
 
