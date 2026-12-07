@@ -56,6 +56,10 @@ class RolesAndPermissionsSeeder extends Seeder
         'hiring specialist',
         'hiring admin',
         'employee obsession',
+        'applicants view',
+        'applicants manage',
+        'openings manage',
+        'hiring setup',
 
         // Notifications, Screens, Maintenance, Inventory
         'manage announcements',
@@ -94,8 +98,8 @@ class RolesAndPermissionsSeeder extends Seeder
             'screens user',
             'manage skills',
         ],
-        'Hiring Manager' => ['hiring specialist', 'hiring admin'],
-        'Hiring Specialist' => ['hiring specialist'],
+        'Hiring Manager' => ['hiring specialist', 'hiring admin', 'applicants view', 'applicants manage', 'openings manage', 'hiring setup'],
+        'Hiring Specialist' => ['hiring specialist', 'applicants view', 'applicants manage', 'openings manage'],
         'MOS' => ['mos'],
         'Employee Obsession' => ['employee obsession'],
         'Inventory Handler' => ['inventory handling'],
